@@ -1,0 +1,316 @@
+/* ---------- Design ---------- */
+:root {
+  --red: #d22030;
+  --red-deep: #9e1020;
+  --red-soft: #ff5a68;
+  --correct: #22c55e;
+  --wrong: #f87171;
+  --panel-bg: #ffffff;
+  --card-bg: #1e1f23;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text: #ffffff;
+  --text-soft: rgba(255, 255, 255, 0.78);
+  --dot-idle: #5b5d63;
+  --font: "Red Hat Display", system-ui, sans-serif;
+  --radius: 18px;
+  --shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7);
+  --gap: 16px;
+  --panel-width: 420px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--panel-bg);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Page layout: text panel on the left, map on the right ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: var(--panel-width) 1fr;
+  height: 100%;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: 0 var(--gap) var(--gap);
+  overflow-y: auto;
+  border-right: 1px solid var(--card-border);
+}
+
+.map-panel {
+  min-height: 0;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Phones and narrow windows: panel on top, map underneath */
+@media (max-width: 899px) {
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .panel {
+    overflow-y: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .map-panel {
+    height: 75vh;
+  }
+}
+
+/* ---------- Brand bar ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 calc(-1 * var(--gap));
+  padding: 14px var(--gap);
+  background: linear-gradient(180deg, var(--red), var(--red-deep));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.brand__name {
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Question card ---------- */
+.question-card {
+  padding: 18px 22px 22px;
+  text-align: center;
+}
+
+.question-card__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-soft);
+}
+
+/* The thin lines on each side of "QUESTION 1 OF 5" */
+.question-card__eyebrow::before,
+.question-card__eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 90, 104, 0.7), transparent);
+}
+
+.question-card__title {
+  margin: 8px 0 6px;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.question-card__hint {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.question-card__hint.is-correct {
+  color: var(--correct);
+  font-weight: 700;
+}
+
+.question-card__hint.is-wrong {
+  color: var(--wrong);
+  font-weight: 700;
+}
+
+.question-card .button {
+  margin-top: 16px;
+}
+
+/* Wrong answer: the question card shakes side to side */
+.question-card.is-shaking {
+  animation: shake 420ms ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(3px); }
+}
+
+/* ---------- Time and score cards ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.stat-card {
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.stat-card__label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stat-card__value {
+  margin: 2px 0 0;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card__best {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+/* ---------- Bottom of the panel: progress dots and restart ---------- */
+.panel__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 10px 22px;
+  list-style: none;
+  border-radius: 999px;
+}
+
+.progress__dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  background: radial-gradient(circle at 35% 30%, #8a8c92, var(--dot-idle));
+  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.progress__dot.is-current {
+  background: radial-gradient(circle at 35% 30%, var(--red-soft), var(--red));
+  box-shadow: 0 0 0 4px rgba(210, 32, 48, 0.35), 0 0 18px rgba(255, 71, 87, 0.7);
+  transform: scale(1.08);
+}
+
+.progress__dot.is-correct {
+  background: radial-gradient(circle at 35% 30%, #4ade80, #15803d);
+}
+
+.progress__dot.is-wrong {
+  background: radial-gradient(circle at 35% 30%, #7f1d1d, #450a0a);
+  color: #fca5a5;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 14px;
+  font: 700 18px var(--font);
+  color: var(--text);
+  cursor: pointer;
+  transition: filter 150ms ease, transform 100ms ease;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.button--primary,
+.button--restart {
+  background: var(--red);
+}
+
+.button--restart {
+  border: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .question-card.is-shaking {
+    animation: none;
+  }
+
+  .progress__dot {
+    transition: none;
+  }
+}
